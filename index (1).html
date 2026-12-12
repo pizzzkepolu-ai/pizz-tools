@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>PIZZ TOOLS</title>
+<style>
+:root{--bg:#090711;--panel:#141122;--panel2:#1b1730;--line:#30264b;--purple:#9b5cff;--blue:#42b8ff;--muted:#aaa3bd;--white:#f7f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#28134b 0,transparent 35%),radial-gradient(circle at 100% 20%,#102b48 0,transparent 30%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:white;background:linear-gradient(100deg,var(--purple),#536dff);padding:12px 16px;border-radius:12px;font-weight:700}button.secondary{background:#29233b;border:1px solid var(--line)}button.danger{background:#6d263d}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1100px;margin:auto;padding:22px}.brand{font-weight:900;letter-spacing:2px;font-size:24px}.brand span{color:#b98aff}.muted{color:var(--muted)}.small{font-size:12px}.login{max-width:420px;margin:7vh auto;background:#121020dd;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 80px #0009}.logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#a34dff,#286dff);font-weight:1000;font-size:20px;box-shadow:0 0 35px #854cff66;margin-bottom:18px}h1{margin:8px 0;font-size:27px}label{display:block;margin:14px 0 6px;color:#d5cde5;font-size:13px}input,select{width:100%;padding:13px 14px;background:#0d0b17;border:1px solid var(--line);border-radius:11px;color:white;outline:none}input:focus,select:focus{border-color:var(--purple)}.actions{display:flex;gap:10px;margin-top:16px}.actions>*{flex:1}.notice{border:1px solid #59452c;background:#2b2114;color:#f4d9a5;padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px;border-bottom:1px solid var(--line)}.userline{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a34dff,#286dff);display:grid;place-items:center;font-weight:900}.badge{font-size:11px;padding:5px 9px;border-radius:99px;background:#39245c;color:#d9c0ff;border:1px solid #6842a1}
+.hero{margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#211438dd,#101d31dd)}.hero h1{font-size:25px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat,.tile,.section{background:#141122eF;border:1px solid var(--line);border-radius:16px;padding:16px}.stat strong{display:block;font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{min-height:132px;text-align:left;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:#8556d4}.tile .ico{font-size:25px}.tile b{display:block;margin:9px 0 4px}.tile p{font-size:12px;color:var(--muted);margin:0}.section{margin:16px 0}.section h2{font-size:17px;margin:0 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input,.row select{flex:1;min-width:130px}.hidden{display:none!important}.tool-output{white-space:pre-wrap;background:#0b0a13;border:1px dashed #51416f;border-radius:12px;padding:14px;margin-top:12px;min-height:48px}.watermark{color:#ffcf6b;font-weight:900;letter-spacing:2px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{padding:10px;border-bottom:1px solid var(--line);text-align:left}.table th{color:#c9b8e9}.footer{text-align:center;color:#766f87;font-size:11px;padding:28px 0}
+@media(max-width:600px){.wrap{padding:15px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}header{align-items:flex-start}.actions{flex-direction:column}.hero{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="loginView" class="login">
+ <div class="logo">PT</div><div class="brand">PIZZ <span>TOOLS</span></div>
+ <h1>Selamat datang</h1><p class="muted">Masuk untuk membuka dashboard tools kamu.</p>
+ <form id="loginForm">
+  <label>Username</label><input id="username" autocomplete="username" placeholder="Masukkan username" required>
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+  <div class="actions"><button type="submit">LOGIN</button><button type="button" class="secondary" id="buyLogin">BUY ACCESS</button></div>
+ </form>
+ <button type="button" class="secondary" style="width:100%;margin-top:10px" id="contactLogin">HUBUNGI ADMIN</button>
+ <div class="notice">Versi prototipe/demo. Akun tersimpan di perangkat ini saja; login dan role belum aman untuk penggunaan publik. Hubungkan backend autentikasi sebelum dirilis.</div>
+ <p class="small muted">PIZZ TOOLS · ONE APP, MANY TOOLS</p>
+</section>
+
+<section id="appView" class="hidden">
+<header><div><div class="brand">PIZZ <span>TOOLS</span></div><div class="small muted">ONE APP, MANY TOOLS</div></div>
+ <div class="userline"><div><b id="who">-</b><div><span class="badge" id="roleBadge">MEM</span></div></div><button class="secondary" id="logout">Keluar</button></div></header>
+ <div class="hero"><div class="small muted">DASHBOARD</div><h1>Halo, <span id="hello">pengguna</span> 👋</h1><div class="muted">Pilih tools yang ingin kamu gunakan.</div></div>
+ <div class="stats"><div class="stat"><span class="small muted">Role akun</span><strong id="statRole">MEM</strong></div><div class="stat"><span class="small muted">Tools tersedia</span><strong>12</strong></div><div class="stat"><span class="small muted">Status</span><strong style="color:#7ee5b1">Aktif</strong></div></div>
+ <div class="section"><h2>Semua Tools</h2><div class="grid">
+  <button class="tile" data-tool="id"><span class="ico">🪪</span><b>ID Card Demo</b><p>Template identitas dengan watermark SAMPLE.</p></button>
+  <button class="tile" data-tool="cert"><span class="ico">📜</span><b>Sertifikat Demo</b><p>Template sertifikat nonresmi.</p></button>
+  <button class="tile" data-tool="number"><span class="ico">🎲</span><b>Gacha Nomor</b><p>Nomor simulasi, bukan nomor aktif.</p></button>
+  <button class="tile" data-tool="video"><span class="ico">🎬</span><b>Video Maker</b><p>Ide dan storyboard video pendek.</p></button>
+  <button class="tile" data-tool="chat"><span class="ico">💬</span><b>Global Chat</b><p>Pratinjau ruang chat komunitas.</p></button>
+  <button class="tile" data-tool="device"><span class="ico">📱</span><b>Device Info</b><p>Info perangkat yang tersedia di browser.</p></button>
+  <button class="tile" data-tool="wa"><span class="ico">🔗</span><b>WhatsApp Link</b><p>Buat tautan chat dari nomor pilihanmu.</p></button>
+  <button class="tile" data-tool="security"><span class="ico">🛡️</span><b>Security Lab</b><p>Simulasi edukasi keamanan, tanpa menyerang.</p></button>
+ </div></div>
+ <div id="toolPanel" class="section hidden"><div class="row" style="justify-content:space-between"><h2 id="toolTitle">Tool</h2><button class="secondary" id="closeTool">Tutup</button></div><div id="toolBody"></div></div>
+ <div id="ownerPanel" class="section hidden"><h2>👑 OWNER PANEL · Manajemen Akun</h2><p class="small muted">Buat akun prototipe lokal dan tentukan role. Untuk produksi, pindahkan pengelolaan akun ke backend.</p>
+  <div class="row"><input id="newUser" placeholder="Username baru"><input id="newPass" placeholder="Password baru"><select id="newRole"><option>MEM</option><option>VIP</option><option>ADMIN</option><option>PT</option><option>OWN</option></select><button id="createUser">Buat akun</button></div>
+  <div id="userList" style="overflow-x:auto;margin-top:12px"></div>
+ </div>
+ <div class="section"><div class="row" style="justify-content:space-between"><div><b>Butuh akses premium?</b><div class="small muted">Hubungi admin PIZZ TOOLS.</div></div><button id="buyDash">BUY ACCESS</button></div></div>
+ <div class="footer">PIZZ TOOLS · Prototipe UI · Gunakan secara bertanggung jawab</div>
+</section>
+</div>
+<script>
+const WA='https://wa.me/6285143544297?text='+encodeURIComponent('Halo Admin PIZZ TOOLS, saya ingin membeli akses aplikasi.');
+const initial=[
+ {u:'pizz str',p:'12233',r:'OWN'},
+ {u:'pizz mem',p:'pizz uji coba',r:'MEM'},
+ {u:'pizz str x mem',p:'pizz v69',r:'MEM'},
+ {u:'admin tools',p:'12344',r:'ADMIN'},
+ {u:'pizz vip',p:'001 vip',r:'VIP'}
+];
+const KEY='pizz_tools_demo_accounts';
+let accounts;try{accounts=JSON.parse(localStorage.getItem(KEY))||initial.slice()}catch(e){accounts=initial.slice()}
+let current=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(accounts))}
+function wa(){window.open(WA,'_blank','noopener')}
+$('buyLogin').onclick=wa;$('contactLogin').onclick=wa;$('buyDash').onclick=wa;
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('username').value.trim(),p=$('password').value;const a=accounts.find(x=>x.u===u&&x.p===p);if(!a){alert('Username atau password salah.');return}current=a;showApp()});
+function showApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('who').textContent=current.u;$('hello').textContent=current.u;$('roleBadge').textContent=current.r;$('statRole').textContent=current.r;$('ownerPanel').classList.toggle('hidden',current.r!=='OWN');if(current.r==='OWN')renderUsers()}
+$('logout').onclick=()=>{current=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('username').value='';$('password').value='';$('toolPanel').classList.add('hidden')};
+const toolInfo={
+ id:['ID Card Demo','Isi nama untuk membuat pratinjau kartu identitas fiktif. Hasil selalu diberi watermark.'],
+ cert:['Sertifikat Demo','Buat contoh sertifikat nonresmi untuk latihan desain.'],
+ number:['Gacha Nomor','Menghasilkan pola nomor simulasi yang disamarkan. Bukan nomor WhatsApp aktif.'],
+ video:['Video Maker','Susun ide konten video pendek dan storyboard.'],
+ chat:['Global Chat','Pratinjau ruang chat. Backend chat realtime belum dihubungkan.'],
+ device:['Device Info','Lihat informasi dasar browser dan perangkat yang tersedia.'],
+ wa:['WhatsApp Link','Buat tautan WhatsApp dari nomor yang kamu masukkan.'],
+ security:['Security Lab','Simulasi edukasi keamanan aplikasi; tidak mengirim bug atau mengakses perangkat lain.']
+};
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
+function openTool(k){$('toolPanel').classList.remove('hidden');$('toolTitle').textContent=toolInfo[k][0];let body='';
+if(k==='id'||k==='cert'){body=`<p class="muted">${toolInfo[k][1]}</p><label>Nama contoh</label><input id="demoName" placeholder="Nama (contoh)"><button style="margin-top:12px" id="makeDemo">Buat pratinjau</button><div class="tool-output" id="out">Hasil pratinjau akan muncul di sini.</div>`}
+if(k==='number'){body=`<p class="muted">${toolInfo[k][1]}</p><button id="gacha">Acak nomor simulasi</button><div class="tool-output" id="out">62***********</div>`}
+if(k==='video'){body=`<p class="muted">${toolInfo[k][1]}</p><label>Topik video</label><input id="topic" placeholder="Contoh: promo PIZZ STR"><button id="makeVideo" style="margin-top:12px">Buat ide video</button><div class="tool-output" id="out"></div>`}
+if(k==='chat'){body=`<p class="muted">${toolInfo[k][1]}</p><div class="tool-output">💬 PIZZ GLOBAL CHAT<br><br>Belum ada pesan. Hubungkan Firebase/layanan backend untuk chat realtime, moderasi, report, dan block.</div>`}
+if(k==='device'){body=`<p class="muted">${toolInfo[k][1]}</p><div class="tool-output" id="out">Browser: ${navigator.userAgent}<br>Bahasa: ${navigator.language}<br>Platform: ${navigator.platform||'Tidak tersedia'}<br>Online: ${navigator.onLine?'Ya':'Tidak'}</div>`}
+if(k==='wa'){body=`<p class="muted">${toolInfo[k][1]}</p><label>Nomor tujuan (format internasional, contoh 62812...)</label><input id="waNumber" inputmode="numeric" placeholder="628xxxxxxxxxx"><button id="makeLink" style="margin-top:12px">Buat tautan</button><div class="tool-output" id="out"></div>`}
+if(k==='security'){body=`<p class="muted">${toolInfo[k][1]}</p><button id="scan">Jalankan pemeriksaan demo</button><div class="tool-output" id="out">Belum ada pemeriksaan.</div>`}
+$('toolBody').innerHTML=body;
+if(k==='id'||k==='cert')$('makeDemo').onclick=()=>{$('out').innerHTML=`<div class="watermark">SAMPLE · BUKAN DOKUMEN RESMI</div><h3>${k==='id'?'KARTU IDENTITAS DEMO':'SERTIFIKAT CONTOH'}</h3>Nama: ${escapeHtml($('demoName').value||'Nama Contoh')}<br><small>Hanya untuk latihan desain. Tidak berlaku sebagai dokumen resmi.</small>`};
+if(k==='number')$('gacha').onclick=()=>{$('out').textContent='62'+'*'.repeat(10)+'  (SIMULASI)'};
+if(k==='video')$('makeVideo').onclick=()=>{$('out').textContent='IDE VIDEO: '+($('topic').value||'Konten PIZZ TOOLS')+'\n1. Hook pembuka 2 detik\n2. Tampilkan 3 poin utama\n3. Tambahkan teks dan musik berlisensi\n4. Akhiri dengan ajakan yang sopan.'};
+if(k==='wa')$('makeLink').onclick=()=>{let n=$('waNumber').value.replace(/\D/g,'');if(!/^62\d{8,13}$/.test(n)){$('out').textContent='Format belum valid. Gunakan 62 di awal.';return}let url='https://wa.me/'+n;$('out').innerHTML=`Tautan siap: <a style="color:#9fcaff" target="_blank" rel="noopener" href="${url}">${url}</a>`};
+if(k==='security')$('scan').onclick=()=>{$('out').textContent='Pemeriksaan demo selesai.\n• Tidak ada akses ke akun lain.\n• Tidak ada pesan yang dikirim.\n• Tidak ada file yang diubah.\n• Untuk audit nyata, gunakan izin pemilik perangkat dan alat keamanan resmi.'};
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('closeTool').onclick=()=>$('toolPanel').classList.add('hidden');
+$('createUser').onclick=()=>{if(current?.r!=='OWN')return;let u=$('newUser').value.trim(),p=$('newPass').value,r=$('newRole').value;if(!u||!p){alert('Isi username dan password.');return}if(accounts.some(a=>a.u.toLowerCase()===u.toLowerCase())){alert('Username sudah digunakan.');return}accounts.push({u,p,r});save();$('newUser').value='';$('newPass').value='';renderUsers();alert('Akun demo berhasil dibuat di perangkat ini.')};
+function renderUsers(){if(current?.r!=='OWN')return;$('userList').innerHTML='<table class="table"><thead><tr><th>Username</th><th>Role</th><th>Aksi</th></tr></thead><tbody>'+accounts.map((a,i)=>`<tr><td>${escapeHtml(a.u)}</td><td>${a.r}</td><td>${a.r==='OWN'&&a.u==='pizz str'?'OWNER UTAMA':`<button class="danger" data-del="${i}" style="padding:7px 10px">Hapus</button>`}</td></tr>`).join('')+'</tbody></table>';$('userList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let i=+b.dataset.del;if(accounts[i]?.u===current.u){alert('Tidak bisa menghapus akun yang sedang dipakai.');return}if(confirm('Hapus akun ini?')){accounts.splice(i,1);save();renderUsers()}})}
+</script>
+</body></html>
